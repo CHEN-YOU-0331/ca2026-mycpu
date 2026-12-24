@@ -1,0 +1,37 @@
+{
+ "schema": 2,
+ "student": "N96141105",
+ "email": "chenyou910331@gmail.com",
+ "head": "8486f91f67577574de2eb73a5bbd5d6955c1a510",
+ "base": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/DataBus.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/Execute.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionFetch.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/WriteBack.scala"
+ ],
+ "change_sha256": "2d7c63f9512a70ce1ccf89ebeed3a10e53855ea230029a338ecc6d58f700416d",
+ "questions": [
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/InstructionDecode.scala",
+   "line": 97,
+   "exercise": "1.2",
+   "quote": "  d.rd_source := Mux(d.load, RdSource.Load, Mux(d.jal || d.jalr, RdSource.Link, RdSource.Alu))",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "Because jalr must write address to the rd,so it's not alu type ,is Link type\n\n\nrd should store return address,not the jump to target adress,it will have loop here."
+  },
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/CPU.scala",
+   "line": 151,
+   "exercise": "1.9",
+   "quote": "    stage_cause(2) := Mux(target_misaligned, HaltCause.Misaligned, HaltCause.Running)",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "here is must show what's the problem in here,so if misaligned occur,it push it complete.\notherwise it state is Running"
+  }
+ ],
+ "answered_at": "2026-12-24T20:33:39+0800"
+}
